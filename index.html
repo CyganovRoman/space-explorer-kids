@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0d1030" />
+    <title>Space Explorer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-CVINl0pf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D67rlwvN.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="3D view of space"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <div id="ui" hidden>
+      <header class="topbar">
+        <button class="key brand" id="btnHome"><span class="brand-icon" aria-hidden="true">🚀</span><span class="brand-text" data-t="seeAll"></span></button>
+        <nav class="worlds" id="worlds" aria-label="Worlds">
+          <button class="key world" data-world="solar"><span aria-hidden="true">🪐</span><span data-t="worldSolar"></span></button>
+          <button class="key world" data-world="galaxy"><span aria-hidden="true">🌌</span><span data-t="worldGalaxy"></span></button>
+          <button class="key world" data-world="dino"><span aria-hidden="true">🦖</span><span data-t="worldDino"></span></button>
+          <button class="key world" data-world="ship"><span aria-hidden="true">🛸</span><span data-t="worldShip"></span></button>
+        </nav>
+        <div class="settings">
+          <div class="lang" role="group" aria-label="Language">
+            <button class="key lang-btn" data-lang="en">EN</button>
+            <button class="key lang-btn" data-lang="ru">RU</button>
+          </div>
+          <button class="key icon-btn" id="btnVoice" aria-pressed="true"></button>
+        </div>
+      </header>
+
+      <div class="quizbar" id="quizbar" hidden></div>
+
+      <aside class="card" id="card" hidden aria-live="polite"></aside>
+
+      <div class="tools" id="tools">
+        <div class="tool-row" data-for="solar">
+          <button class="key tool" id="btnTour"><span aria-hidden="true">🧭</span><span id="lblTour"></span></button>
+          <button class="key tool" id="btnQuiz"><span aria-hidden="true">⭐</span><span id="lblQuiz"></span></button>
+        </div>
+        <div class="tool-row" data-for="solar">
+          <div class="segment" id="speed" role="group">
+            <button class="key seg" data-speed="0" data-tt="speedPause">⏸</button>
+            <button class="key seg" data-speed="0.2" data-tt="speedSlow">🐢</button>
+            <button class="key seg" data-speed="1" data-tt="speedNormal">🚶</button>
+            <button class="key seg" data-speed="8" data-tt="speedFast">🚀</button>
+          </div>
+        </div>
+        <div class="tool-row" data-for="dino">
+          <div class="segment hand" id="hand" role="group">
+            <button class="key seg" data-tool="meet" data-tt="toolMeet">🔍</button>
+            <button class="key seg" data-tool="pet" data-tt="toolPet">🤚</button>
+            <button class="key seg" data-tool="bonk" data-tt="toolBonk">👊</button>
+            <button class="key seg" data-tool="leaves" data-tt="toolLeaves">🌿</button>
+            <button class="key seg" data-tool="fruit" data-tt="toolFruit">🍎</button>
+            <button class="key seg" data-tool="meat" data-tt="toolMeat">🍖</button>
+            <button class="key seg" data-tool="fish" data-tt="toolFish">🐟</button>
+          </div>
+        </div>
+        <div class="tool-row" data-for="dino"><div class="tool-hint" id="toolHint"></div></div>
+        <div class="tool-row">
+          <button class="key chip" id="btnOrbits" data-for="solar" aria-pressed="true"><span aria-hidden="true">⭕</span><span data-t="orbits"></span></button>
+          <button class="key chip journal-btn" id="btnJournal" data-for="dino"></button>
+          <button class="key chip" id="btnNames" aria-pressed="true"><span aria-hidden="true">🏷️</span><span data-t="names"></span></button>
+        </div>
+      </div>
+
+      <div class="caption" id="caption" hidden></div>
+      <div class="toast" id="toast" hidden></div>
+      <div class="playbar" id="playbar" hidden></div>
+      <div class="stick" id="stick" aria-hidden="true"><i id="stickKnob"></i></div>
+      <button class="sticker" id="sticker" hidden></button>
+      <div class="journal" id="journal" hidden role="dialog" aria-modal="true"></div>
+      <nav class="dock" id="dock" aria-label="Places to visit"></nav>
+    </div>
+
+    <div id="warp" aria-hidden="true"><div class="warp-text" id="warpText"></div></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="fx" aria-hidden="true"></div>
+
+    <div id="start">
+      <div class="start-inner">
+        <h1 class="start-title"><span>Space</span><span>Explorer</span></h1>
+        <p class="start-ru">Космический исследователь</p>
+        <div class="start-load" id="startLoad"><div class="start-bar"><i id="startBar"></i></div><span id="startPct">Fuelling the rocket… · Заправляем ракету…</span></div>
+        <div class="start-langs" id="startLangs" hidden>
+          <button class="key start-btn" data-lang="en">🚀 Start in English</button>
+          <button class="key start-btn alt" data-lang="ru">🚀 Начать на русском</button>
+        </div>
+        <p class="start-credits">Planet images: Solar System Scope (CC BY 4.0), based on NASA data.</p>
+      </div>
+    </div>
+
+  </body>
+</html>
